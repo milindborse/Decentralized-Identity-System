@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decentralized Identity (DID) System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Decentralized Identity (DID) System</h1>
+            <p class="subtitle">Blockchain-based Digital Identity Management</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="create">Create DID</button>
+            <button class="tab-btn" data-tab="issue">Issue Credential</button>
+            <button class="tab-btn" data-tab="verify">Verify Credential</button>
+            <button class="tab-btn" data-tab="dashboard">Admin Dashboard</button>
+        </nav>
+
+        <div class="tab-content active" id="create">
+            <h2>Create Decentralized Identifier (DID)</h2>
+            <div class="card">
+                <form id="create-did-form">
+                    <div class="form-group">
+                        <label for="name">Name:</label>
+                        <input type="text" id="name" name="name" required placeholder="Enter your name">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Create DID</button>
+                </form>
+                <div id="create-result" class="result"></div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="issue">
+            <h2>Issue Verifiable Credential</h2>
+            <div class="card">
+                <form id="issue-credential-form">
+                    <div class="form-group">
+                        <label for="issuer-did">Issuer DID:</label>
+                        <select id="issuer-did" name="issuer_did" required>
+                            <option value="">Select Issuer DID</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject-did">Subject DID:</label>
+                        <select id="subject-did" name="subject_did" required>
+                            <option value="">Select Subject DID</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="credential-type">Credential Type:</label>
+                        <input type="text" id="credential-type" name="credential_type" required placeholder="e.g., Verified Student">
+                    </div>
+                    <div class="form-group">
+                        <label for="attributes">Attributes (JSON):</label>
+                        <textarea id="attributes" name="attributes" rows="4" placeholder='{"university": "MIT", "year": "2024"}'></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Issue Credential</button>
+                </form>
+                <div id="issue-result" class="result"></div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="verify">
+            <h2>Verify Credential</h2>
+            <div class="card">
+                <form id="verify-credential-form">
+                    <div class="form-group">
+                        <label for="credential-json">Credential JSON:</label>
+                        <textarea id="credential-json" name="credential" rows="10" required placeholder='Paste credential JSON here'></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Verify Credential</button>
+                </form>
+                <div id="verify-result" class="result"></div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="dashboard">
+            <h2>Admin Dashboard</h2>
+            <button id="refresh-dashboard" class="btn btn-secondary">Refresh Dashboard</button>
+            
+            <div class="dashboard-section">
+                <h3>Registered DIDs</h3>
+                <div id="dids-list" class="list-container"></div>
+            </div>
+
+            <div class="dashboard-section">
+                <h3>Issued Credentials</h3>
+                <div id="credentials-list" class="list-container"></div>
+            </div>
+
+            <div class="dashboard-section">
+                <h3>Blockchain Ledger <span id="chain-status" class="status"></span></h3>
+                <div id="blockchain-list" class="blockchain-container"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
