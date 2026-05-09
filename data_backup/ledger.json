@@ -1,0 +1,219 @@
+[
+  {
+    "index": 0,
+    "timestamp": "2025-11-02 16:06:58.005752",
+    "data": {
+      "type": "genesis",
+      "message": "Genesis Block - DID System Initialized"
+    },
+    "previous_hash": "0",
+    "hash": "9fd67c3f7ba88e14ba80b38e446da038283c3470b28f266ab302fd3240e60c45"
+  },
+  {
+    "index": 1,
+    "timestamp": "2025-11-02 16:11:19.207765",
+    "data": {
+      "type": "did_creation",
+      "did": "did:example:73a5b2ed-95d1-414c-a83e-936517d57ff5",
+      "name": "Atmaja",
+      "public_key": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1pMrO57v9GgPGVpw0CYN\nOHYE5VYEtGwZ2fdtBRRMpyvkpmZprKTyeNCCJS/CTmZopdZc5GAV4HY70XqCmrMf\n11Fn5uA9sH31pPfg+tKbnw62SG+89HjQ6FfLIwT7Uqn3Nt5O6eTteyb7Hucah7xh\nZg/gwUcl5jLd0qYZrU87ut3iOdkbaGQ0lQdFYc53IHDiy494R8/iR/lTMTj/Ahhl\neyxjWHcAzWJswR6VVCpWY/rs5P5amEocyIlj4kcwYxk9JOUoOo3NmuxHJNz6f6U5\nhiIdbcCMrMetEAmLPo+Mvphzn3LOoDNcxHb4LQlBAfb0dKUmr4paAAqIUh+4Rpmt\newIDAQAB\n-----END PUBLIC KEY-----\n"
+    },
+    "previous_hash": "9fd67c3f7ba88e14ba80b38e446da038283c3470b28f266ab302fd3240e60c45",
+    "hash": "201c6e9e62de644df98ab2252ef5790d43dc48f076ef52c1f765b279ba1ad605"
+  },
+  {
+    "index": 2,
+    "timestamp": "2025-11-02 16:12:07.508220",
+    "data": {
+      "type": "credential_issuance",
+      "credential_id": "vc:9a0d702b-de70-4560-8637-89e6a15f7f1d",
+      "issuer": "did:example:73a5b2ed-95d1-414c-a83e-936517d57ff5",
+      "subject": "did:example:73a5b2ed-95d1-414c-a83e-936517d57ff5",
+      "credential_type": "verified student",
+      "attributes": {}
+    },
+    "previous_hash": "201c6e9e62de644df98ab2252ef5790d43dc48f076ef52c1f765b279ba1ad605",
+    "hash": "d76c74baf5c3b1f6cf74a86310800728515ae402971b53a6127bb6574a258dcc"
+  },
+  {
+    "index": 3,
+    "timestamp": "2025-11-02 16:12:28.205131",
+    "data": {
+      "type": "credential_verification",
+      "credential_id": "vc:9a0d702b-de70-4560-8637-89e6a15f7f1d",
+      "verification_result": true,
+      "chain_valid": true
+    },
+    "previous_hash": "d76c74baf5c3b1f6cf74a86310800728515ae402971b53a6127bb6574a258dcc",
+    "hash": "fc5e9a352da3a3a0bee762b280ad4c42825bf40bae37f61f4d07c173ed2fe4be"
+  },
+  {
+    "index": 4,
+    "timestamp": "2025-11-06 00:30:32.000584",
+    "data": {
+      "type": "did_creation",
+      "did": "did:example:924bbfb9-55a7-44ce-8c91-3e753d8a169a",
+      "name": "Milind Vikram Borse",
+      "public_key": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA25ECPSAKPnOBuxctF+Oh\nIjkOmYG/9HQY8wTxFJHB9HDrQ1lFv/huDjIwBFUEyET0iiCOtr1cEcXNORMN9IkT\nm6JpLzJn6L7L4H/ebTv4Aw/rwXf6Yd5xlG0lGR1HyZJrgFlJ96D2Q3xF9LMRjRoW\n4bSuaKxNJQYh8er11hR2XRAUpPHuwRq4HdyIb/PQNeUW51j3nQCxGF0AFZAnIc6Z\nVXpHu5X/i4D4KVNojQWE+VWjfBjnfenL4C3I7E+xX2hTQ2sY4NBFIZAtQzJ1xfdm\n086Q8MhC/BYOTCJ1kTVt0nDCgUZRHEimfLrCZSi7HVpv7xLvZ8zgCGRPWcxf1QzF\ndwIDAQAB\n-----END PUBLIC KEY-----\n",
+      "ipfs_hash": "QmQ9si6zMbayvpRfgNLvPF5z6GZJWoVAEzjLrDPi4YfM4V"
+    },
+    "previous_hash": "fc5e9a352da3a3a0bee762b280ad4c42825bf40bae37f61f4d07c173ed2fe4be",
+    "hash": "dba70e3bdaeeae18915128557f118ab633294748164ef20fec455a2586fb5c80"
+  },
+  {
+    "index": 5,
+    "timestamp": "2025-11-06 00:31:43.827518",
+    "data": {
+      "type": "credential_issuance",
+      "credential_id": "vc:14eb6e78-fba5-4ec9-af79-512dc91dea34",
+      "issuer": "did:example:924bbfb9-55a7-44ce-8c91-3e753d8a169a",
+      "subject": "did:example:924bbfb9-55a7-44ce-8c91-3e753d8a169a",
+      "credential_type": "Verified Student",
+      "attributes": {
+        "university": "VIITK",
+        "year": "2027"
+      },
+      "ipfs_hash": "QmUcjP6VNMFikxZ1vsZC8BkQeeRta8HzXE1tmpnNGChbpW"
+    },
+    "previous_hash": "dba70e3bdaeeae18915128557f118ab633294748164ef20fec455a2586fb5c80",
+    "hash": "e21c10b55c42c6671382634f54d6ab28442da4b59d56af8a9caa8c11ca47f351"
+  },
+  {
+    "index": 6,
+    "timestamp": "2025-11-06 00:32:19.992153",
+    "data": {
+      "type": "credential_verification",
+      "credential_id": "vc:14eb6e78-fba5-4ec9-af79-512dc91dea34",
+      "verification_result": false,
+      "chain_valid": true
+    },
+    "previous_hash": "e21c10b55c42c6671382634f54d6ab28442da4b59d56af8a9caa8c11ca47f351",
+    "hash": "866c1442eb5421f24c2f1d0b02aab93f23d4fcba3955b118e9e4e7b79e3371a4"
+  },
+  {
+    "index": 7,
+    "timestamp": "2025-11-06 00:35:05.266502",
+    "data": {
+      "type": "did_creation",
+      "did": "did:example:8420710a-dbf9-4826-b06d-2b39f4003035",
+      "name": "Hitesh Patil",
+      "public_key": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAo6ceqYQa4ZEkmd84gl6Q\nT8zpf1zPKL4yDhx61jGwFFUwEGwvOy/gFSRDV9mkI4hYQQWduYJVKNVx6Mz8U/fw\nStsAwpkAQiO62JbcErrz42eYHzgrOsR5KfHCABUh9cDO2liR/l925pbzDo/p4dS4\n6tRpqKS40Kv1NTK3tBL0OxyA0axs7DZoh97l/N5gvmu6IAK6RUDh4hCm0WjM3Ijf\n5fjsShHMoulcVqED0polFUs8N9RZ+KzwQq/YAXNXzk+CiXRWBjARR5kH5R7Abcw5\nE9FrViu1cLdEwZWLshQKK0gGVGMQlN80W3rsaGrkxssDE6kIPwNI0Wvv8nXu64EQ\nSQIDAQAB\n-----END PUBLIC KEY-----\n",
+      "ipfs_hash": "QmWFDBEK6zJoL3mSLUYhaL6bcaeniExN9YngiBEyHaRSxX"
+    },
+    "previous_hash": "866c1442eb5421f24c2f1d0b02aab93f23d4fcba3955b118e9e4e7b79e3371a4",
+    "hash": "791655be3aaff77de00f869d7323f68c4ea13d23b78f3f54545d84d351267822"
+  },
+  {
+    "index": 8,
+    "timestamp": "2025-11-06 00:36:06.758128",
+    "data": {
+      "type": "credential_issuance",
+      "credential_id": "vc:b3641c7a-c3f1-422b-862f-03e658feecb7",
+      "issuer": "did:example:8420710a-dbf9-4826-b06d-2b39f4003035",
+      "subject": "did:example:8420710a-dbf9-4826-b06d-2b39f4003035",
+      "credential_type": "Verified Student",
+      "attributes": {
+        "university": "IITB",
+        "year": "2027"
+      },
+      "ipfs_hash": "Qmcty14x3VgCofjp8F62PPo7h6y7XJDeH8Vej4XkHVpEE5"
+    },
+    "previous_hash": "791655be3aaff77de00f869d7323f68c4ea13d23b78f3f54545d84d351267822",
+    "hash": "4b2104c5aea3cd5b84d00d37f382aa992d09b92f82b6b8eb1b9b7114b4357401"
+  },
+  {
+    "index": 9,
+    "timestamp": "2025-11-06 00:36:24.263775",
+    "data": {
+      "type": "credential_verification",
+      "credential_id": "vc:b3641c7a-c3f1-422b-862f-03e658feecb7",
+      "verification_result": false,
+      "chain_valid": true
+    },
+    "previous_hash": "4b2104c5aea3cd5b84d00d37f382aa992d09b92f82b6b8eb1b9b7114b4357401",
+    "hash": "cced41f3e7b64ae98b1914c18e928a3e24291f90145b7125c4b906b0e32ea374"
+  },
+  {
+    "index": 10,
+    "timestamp": "2025-11-06 00:51:54.901816",
+    "data": {
+      "type": "did_creation",
+      "did": "did:example:bb948ca0-66b4-4d0f-b0a3-2204a7196cb0",
+      "name": "Milind",
+      "public_key": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApof0+/H17vHQ1FkxTwqq\n3DIBPPHuhmKhT1HIJhY4zEPO5RvXG1jFQgSxJNErx0vNdMYulECxryvlSI1YiiPq\npPt/psE5lfn3bDQuj+0XgblS6wnCvrtvG/kWZ4Odrb3+Py91w+jJyIDOEUFhTniI\nvaMw/HVuhJXnvhM6/fushyX1A97iMDECiamfJSjwzbu6F0gnf0HU6knG6jz69uQt\nZD/tSQSnX7bj8cEHjAjF6sW+JNxOwZqt0PUirb+Vmu42YQicI78RZ4LwWXadYSXP\n126hah5GzbJQbp5quw+DgO0/VEzYWom69s9zVKfid2HIJTCwafzmQWszx+fbVuC8\nlQIDAQAB\n-----END PUBLIC KEY-----\n",
+      "ipfs_hash": "QmbD2kB4YBfcim2FQ32uPje2M83oypzxf85VKFiC69cGBP"
+    },
+    "previous_hash": "cced41f3e7b64ae98b1914c18e928a3e24291f90145b7125c4b906b0e32ea374",
+    "hash": "2f5c67910b334af8e0a18e229f6523fe817b113be64a62e2eccda0076871d9a6"
+  },
+  {
+    "index": 11,
+    "timestamp": "2025-11-06 00:52:25.769187",
+    "data": {
+      "type": "credential_issuance",
+      "credential_id": "vc:b52099e1-2b30-4844-b525-e6be9f8bdfba",
+      "issuer": "did:example:bb948ca0-66b4-4d0f-b0a3-2204a7196cb0",
+      "subject": "did:example:bb948ca0-66b4-4d0f-b0a3-2204a7196cb0",
+      "credential_type": "Verified Student",
+      "attributes": {},
+      "ipfs_hash": "QmTeTJjZrjZL78GpUtXvhga9s29XfkNrjnxjVWAAcp9TxR"
+    },
+    "previous_hash": "2f5c67910b334af8e0a18e229f6523fe817b113be64a62e2eccda0076871d9a6",
+    "hash": "cdb2f8445ddffd8680877b2b575f91b2293a0a208b50fa8e68697538431f7a0e"
+  },
+  {
+    "index": 12,
+    "timestamp": "2025-11-06 00:52:46.011959",
+    "data": {
+      "type": "credential_verification",
+      "credential_id": "vc:b52099e1-2b30-4844-b525-e6be9f8bdfba",
+      "verification_result": false,
+      "chain_valid": true
+    },
+    "previous_hash": "cdb2f8445ddffd8680877b2b575f91b2293a0a208b50fa8e68697538431f7a0e",
+    "hash": "22286bd838b621dd2200a48ea297e26cb92e51222c5252ed57e7c97587cb23bb"
+  },
+  {
+    "index": 13,
+    "timestamp": "2025-11-06 08:41:26.004272",
+    "data": {
+      "type": "did_creation",
+      "did": "did:example:55c798d5-67c2-4624-91b9-df1cf0d3660f",
+      "name": "Shreya Sonone",
+      "public_key": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxmBYSga7CHZYqDBuJCRd\nXBAKDiAgbK161q+CFGI668i2ddx1jgersvnAiGQVSUn5HoSDEClJTmtLdM5w66IA\njO4w2Z2Gx1dOenTqz8zHoBjz0D3dKg650kMIUOxCVez4ineBwvxtQ04T94e013yP\nX+HFHb6hz40QphyayhLi/H59ga/zwIEQLXKKX94PeOJTCLv4J4XISsnNdEp+KGFd\nt+5xiQ1DrHf6UN9d1q7wg392HXR6qv9S2v/svYG0NWvPM50QBN37r5Cxm22oixNi\nyw8A7+J6v4o51ZF/jO7QDujqs2AyVP3PlluyKFGzPicqSwILn6amt7uCU+HtXgmO\nbQIDAQAB\n-----END PUBLIC KEY-----\n",
+      "ipfs_hash": "QmSS5DaGn4VPHaogDmG74kbk9QrfvuDfCpymW8qAXFzknp"
+    },
+    "previous_hash": "22286bd838b621dd2200a48ea297e26cb92e51222c5252ed57e7c97587cb23bb",
+    "hash": "23de80d16561bda69f7109b57a7793a2fb534e00076733c8dea90eb3a714155e"
+  },
+  {
+    "index": 14,
+    "timestamp": "2025-11-06 08:43:06.352518",
+    "data": {
+      "type": "credential_issuance",
+      "credential_id": "vc:02cb1930-be97-4145-91a0-4ebebb79480e",
+      "issuer": "did:example:55c798d5-67c2-4624-91b9-df1cf0d3660f",
+      "subject": "did:example:55c798d5-67c2-4624-91b9-df1cf0d3660f",
+      "credential_type": "Verified Student",
+      "attributes": {
+        "university": "VITB",
+        "year": "2028"
+      },
+      "ipfs_hash": "QmZKQNLZ2wgkwMg1FbfDSJB28DahFk7UpebEqoLqfvYMrL"
+    },
+    "previous_hash": "23de80d16561bda69f7109b57a7793a2fb534e00076733c8dea90eb3a714155e",
+    "hash": "f2f17019540ef5ee886341376c123aa14500044477c2ca744bb2909e0509dc88"
+  },
+  {
+    "index": 15,
+    "timestamp": "2025-11-06 08:43:37.328172",
+    "data": {
+      "type": "credential_verification",
+      "credential_id": "vc:02cb1930-be97-4145-91a0-4ebebb79480e",
+      "verification_result": false,
+      "chain_valid": true
+    },
+    "previous_hash": "f2f17019540ef5ee886341376c123aa14500044477c2ca744bb2909e0509dc88",
+    "hash": "9eda8f9f4578a751759364ed29ed798ae675ae83fcf9bb7577c4dd4458e62144"
+  }
+]

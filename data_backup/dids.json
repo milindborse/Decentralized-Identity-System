@@ -1,0 +1,109 @@
+{
+  "did:example:73a5b2ed-95d1-414c-a83e-936517d57ff5": {
+    "did": "did:example:73a5b2ed-95d1-414c-a83e-936517d57ff5",
+    "name": "Atmaja",
+    "public_key": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1pMrO57v9GgPGVpw0CYN\nOHYE5VYEtGwZ2fdtBRRMpyvkpmZprKTyeNCCJS/CTmZopdZc5GAV4HY70XqCmrMf\n11Fn5uA9sH31pPfg+tKbnw62SG+89HjQ6FfLIwT7Uqn3Nt5O6eTteyb7Hucah7xh\nZg/gwUcl5jLd0qYZrU87ut3iOdkbaGQ0lQdFYc53IHDiy494R8/iR/lTMTj/Ahhl\neyxjWHcAzWJswR6VVCpWY/rs5P5amEocyIlj4kcwYxk9JOUoOo3NmuxHJNz6f6U5\nhiIdbcCMrMetEAmLPo+Mvphzn3LOoDNcxHb4LQlBAfb0dKUmr4paAAqIUh+4Rpmt\newIDAQAB\n-----END PUBLIC KEY-----\n",
+    "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQDWkys7nu/0aA8Z\nWnDQJg04dgTlVgS0bBnZ920FFEynK+SmZmmspPJ40IIlL8JOZmil1lzkYBXgdjvR\neoKasx/XUWfm4D2wffWk9+D60pufDrZIb7z0eNDoV8sjBPtSqfc23k7p5O17Jvse\n5xqHvGFmD+DBRyXmMt3SphmtTzu63eI52RtoZDSVB0VhzncgcOLLj3hHz+JH+VMx\nOP8CGGV7LGNYdwDNYmzBHpVUKlZj+uzk/lqYShzIiWPiRzBjGT0k5Sg6jc2a7Eck\n3Pp/pTmGIh1twIysx60QCYs+j4y+mHOfcs6gM1zEdvgtCUEB9vR0pSaviloACohS\nH7hGma17AgMBAAECggEAEDeKnQfVZWvkUQuFGv4qCDpHNj8xJAlHG0wFApn22lJj\nbNew2E1is/kFdQkHtVD6sY0ipr7D67VHFRbRix6X/MTlLOcfhaWN0xXjr4ekuLmh\nOWOuH+3uBmyOm9fZcY7Xi8XADt/wVA5T2V4ootljPq/BhVBt9iVvBWe46Ub9O5Fv\nWnm0AO0zP1pcTnu/xe8M0y1OcIdHaJSFrVUQGbTRhsQvnN322J3CGpyoKwFMtA3Q\nfDcVit9uoVNpaJFqrInglDQGK618eGVUd3XBT/1Cml/i/XMOdIOA26JN8CzrALhh\nmpX98ysaIKo6I6r37VG9/60FfuVOHd7xXlQzQLSZAQKBgQD5SZr051QMB7ASWp2d\nXcIKdioGefByGHt34CE23vyDjkh/LQH7d7VTRUsi9SVPGJocen2sbjo1Ub1ZGJSb\nPB4QSS6ck8mgxuGFp153aflIgNfLzqO9tSSP+3S5jWAmTKoUr52sjmn08DIflrZn\nvC0gqD/K0huRubViyZ1Ocb/sewKBgQDcWkgUhCyiBi830nmAQ5LG9Kv1D6VbrIai\njxI9TuUyxC6/WhfvkjrYFVJO4ufKOzMt+W2gV0Gyd/fWi8HZIBF4nRoY0r3x0hfu\npdKdb7qJpONqjWsdqgY0hc8ll9YF1CNknmNKUDV+hUAYksB2TVC2obqlObnryeIC\n8n2g2tPzAQKBgCqvld8VtWiR8G5UIeUOZumPrkaJnsiKtKmkMUvKBwcn1/Ye6NX8\ne4oUtXb47ziKB+mUd+yMu17h7kBRWzDxrFwxi8+35rCnHXrbW+uqs8rcdRcq/RLA\n78/PyP703F/yhLUiFSe1AyOz9YE/N2Cv8jJDXRkHvTzIxexyhYMnKyv9AoGAA/iI\nhf4fw8eywCHF2L7e/UDZfHAMvcstHe7QGFS8op6QbRhViBatgslXk15ZaPaKJJDz\nHcmUwH+S8sXP93axeefy2XGqxJnRnpZUZkvmI6baBkiIHp+6vuWOZxIGZFJ/VMfZ\n6DPr0tzZ29eBKmCYTMI7V9DjfdFEhmMSSnzHBwECgYBUePmKWKfJhe2tYSUO9m3R\nhjP5prPNFH+QgH6CL0dkywG3rMK4lxJ7rslYZ2ODZb2bO3j+OG14/UcwTnPsEqbV\n1l0g9HLe7IC0tGHIhEdVTMsuCWqRpdmvM7LaQzs55QsAQiSb3ee+HwFheAqQp4cr\nhSZt6N+4oljt/BcrScR+sg==\n-----END PRIVATE KEY-----\n",
+    "created_at": "2025-11-02 16:11:19.207348",
+    "credentials": [
+      {
+        "id": "vc:9a0d702b-de70-4560-8637-89e6a15f7f1d",
+        "type": "verified student",
+        "issuer": "did:example:73a5b2ed-95d1-414c-a83e-936517d57ff5",
+        "subject": "did:example:73a5b2ed-95d1-414c-a83e-936517d57ff5",
+        "attributes": {},
+        "issued_at": "2025-11-02 16:12:07.464789",
+        "signature": "cji/vRsfSEwLU6v8MCH5iABbkPS56/ERzQIT9rMMNjbb9Nwr6PcHjdUw6K/OtjMg8vUI9vZbE4Kd4Ub5Npsb5gJ4jswTvKlkbcephOGDlDiIk8ie1lKKpmw+bi/0BCs4KYmdUWz7v/1gX356vrc4J6rWako16FrV4gkueXv2aULpgxmmxtTzip2uvE+mzxgBlXPBmV60Zga7ZaHn+GIDq86PYbe/Ua1xd6kJu3PPfGWv2TRRkZXw/I3hEB0d5nU7QijrebdjBtjcP257ztitQ1Ym7hTkYJcKvexmzaYQfsbI3VeCYvKXdhEZvd2SSVPQcwdATzEdK2yO1+4ROgkIiw=="
+      }
+    ]
+  },
+  "did:example:924bbfb9-55a7-44ce-8c91-3e753d8a169a": {
+    "did": "did:example:924bbfb9-55a7-44ce-8c91-3e753d8a169a",
+    "name": "Milind Vikram Borse",
+    "public_key": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA25ECPSAKPnOBuxctF+Oh\nIjkOmYG/9HQY8wTxFJHB9HDrQ1lFv/huDjIwBFUEyET0iiCOtr1cEcXNORMN9IkT\nm6JpLzJn6L7L4H/ebTv4Aw/rwXf6Yd5xlG0lGR1HyZJrgFlJ96D2Q3xF9LMRjRoW\n4bSuaKxNJQYh8er11hR2XRAUpPHuwRq4HdyIb/PQNeUW51j3nQCxGF0AFZAnIc6Z\nVXpHu5X/i4D4KVNojQWE+VWjfBjnfenL4C3I7E+xX2hTQ2sY4NBFIZAtQzJ1xfdm\n086Q8MhC/BYOTCJ1kTVt0nDCgUZRHEimfLrCZSi7HVpv7xLvZ8zgCGRPWcxf1QzF\ndwIDAQAB\n-----END PUBLIC KEY-----\n",
+    "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQDbkQI9IAo+c4G7\nFy0X46EiOQ6Zgb/0dBjzBPEUkcH0cOtDWUW/+G4OMjAEVQTIRPSKII62vVwRxc05\nEw30iRObomkvMmfovsvgf95tO/gDD+vBd/ph3nGUbSUZHUfJkmuAWUn3oPZDfEX0\nsxGNGhbhtK5orE0lBiHx6vXWFHZdEBSk8e7BGrgd3Ihv89A15RbnWPedALEYXQAV\nkCchzplVeke7lf+LgPgpU2iNBYT5VaN8GOd96cvgLcjsT7FfaFNDaxjg0EUhkC1D\nMnXF92bTzpDwyEL8Fg5MInWRNW3ScMKBRlEcSKZ8usJlKLsdWm/vEu9nzOAIZE9Z\nzF/VDMV3AgMBAAECggEAXfFy1EVnrKXOLYbyh8SgtlxUR1DRGR4taJlGLwdYRaak\nunmxUrxQFmnZypi3xZpfSNQ6S6zEfmQz9QYWk/isd4wrVgLKm7Y61BDR0cn1SRYg\nSHR1oDdFQHzcgRzakL/BmDZb5AQuKdy7r8GIMmelv6eHcgi6rysrDe96hMDXjeQe\nw/itghWXGm7n6SUoSlj76vr3tF3mopRRDQRkLsFk/npOWNQ0UQCIIS82P6Fp9xI5\nQtkTUufWImWfiT4M1DBh27dab7V5O9M8hjlzSilmm8fM0wheZgqBYkcCaZaKa+NR\nTc0+Npuo8EIJ/ctiCjmemvptWo2VdencAxJwajnfmQKBgQD681dxNFda80C2l2Rm\nwCK5dWS/Faeldv+Gv+H2qNQX488vU87QYaHZRusJcL81qK5yf8IBWrlEe8MD7Qwn\n2lI9BNvQQaQVuoCkuiQ6dsqA0JxJM0E0TOq8Ki62zko2ogJRHhD5F7CUQq5qa5LP\n91MX4/2ep96N9hQa2lVggM6raQKBgQDf/AGPUFLuOQK3hSatW2+aMIlY8MMsTQx1\n96VCO6Pomw4MdT+W3Yo5CfRIt4OF9MZuE3wPRXJ2fbsyouck+2G+bzpajBoBBW7a\nVAo5P+B9bkBkytwSxBq5S4w8ap4D4ZXnclAdy4HpwXkd2j/N+564O39cyGUK3pFt\nkDyH/UQt3wKBgQCyqfswYqZq31LMbJ6TtOlEBrtSfBVebYlhI026MdrGo29Hb7CH\nlWsIaUA++WF4z35bkG/MTQ4oHsDqE6Oa4Am63bGt5H3w5lZecRQH97kW2u7aAr7C\ngJyCmLmndtlJajCiFfjZjy8tbwgERlBA9gHXuX9ArJ17jp4jvBwa17nMOQKBgDpl\n2wZBnA2uYY31slrajyN1ain9Q/XF9OzA755wLFEWNDh9TWIJSuOKO93Fsw32/tFu\nVRcqNSi9qVQPcxKKVDaxi1ZWVuVTRE66QJwikmZBm5pr5asi5BDRqLOL3L0IUOwy\nOr858xo+LlThNWeAJibEpHVNbkLCOsqFI7MVDnSjAoGBAJe6ENnwbQxVhtDz5/bL\nuU2r+pXQO7DG5KNtMnAP56/nh3UdtCnynsZnKUBPWs7AFyts0VjTz85Cr5fUv3yr\nCc+Ojd7I1HND1fhwaj+oGYa5NRpaVIkPAVToprZEnb29XZ3er5VSlNQ+7R8bVSdu\nzCtCGUbzi1i9X+cX+frHdv2A\n-----END PRIVATE KEY-----\n",
+    "created_at": "2025-11-06 00:30:31.654707",
+    "credentials": [
+      {
+        "id": "vc:14eb6e78-fba5-4ec9-af79-512dc91dea34",
+        "type": "Verified Student",
+        "issuer": "did:example:924bbfb9-55a7-44ce-8c91-3e753d8a169a",
+        "subject": "did:example:924bbfb9-55a7-44ce-8c91-3e753d8a169a",
+        "attributes": {
+          "university": "VIITK",
+          "year": "2027"
+        },
+        "issued_at": "2025-11-06 00:31:43.381060",
+        "signature": "tkC4vMtcF3aH/WX5NSksZHfoWJRwKhR1b/gCOSnZJUAFnmfgmjqQ/jf3ygC6Dx3iMqRImetsGOkC08AgARvtz11YnGvn9vxYxwVBlOHt8Wsq3NYHHy/JoSDCs4126wVyFf2ai6IbN/Q+kAkPydiS7FsSa5smpdci9zeeZ8i1IeqZpV6fPXazeHB1XxTYDYxWRwmObPUnDnF5y7vjqko6A381p8dwkxT/g6f8CcO83RJgBq/OIHyOSQZyF2K3Rl7wLgNzD3+Wcb8t0+b0dJ04aQfmOl/h6OK0hOFPPePAdnMZte4zxkz2g+rmrCGF0J82uRhw4FT66Jutd9dfp3Qt2Q==",
+        "ipfs_hash": "QmPQo9ighzzTBdygwn7WZSTPKGisfEeTfECNyG5oWy1gUN"
+      }
+    ],
+    "ipfs_hash": "QmQ9si6zMbayvpRfgNLvPF5z6GZJWoVAEzjLrDPi4YfM4V"
+  },
+  "did:example:8420710a-dbf9-4826-b06d-2b39f4003035": {
+    "did": "did:example:8420710a-dbf9-4826-b06d-2b39f4003035",
+    "name": "Hitesh Patil",
+    "public_key": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAo6ceqYQa4ZEkmd84gl6Q\nT8zpf1zPKL4yDhx61jGwFFUwEGwvOy/gFSRDV9mkI4hYQQWduYJVKNVx6Mz8U/fw\nStsAwpkAQiO62JbcErrz42eYHzgrOsR5KfHCABUh9cDO2liR/l925pbzDo/p4dS4\n6tRpqKS40Kv1NTK3tBL0OxyA0axs7DZoh97l/N5gvmu6IAK6RUDh4hCm0WjM3Ijf\n5fjsShHMoulcVqED0polFUs8N9RZ+KzwQq/YAXNXzk+CiXRWBjARR5kH5R7Abcw5\nE9FrViu1cLdEwZWLshQKK0gGVGMQlN80W3rsaGrkxssDE6kIPwNI0Wvv8nXu64EQ\nSQIDAQAB\n-----END PUBLIC KEY-----\n",
+    "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvwIBADANBgkqhkiG9w0BAQEFAASCBKkwggSlAgEAAoIBAQCjpx6phBrhkSSZ\n3ziCXpBPzOl/XM8ovjIOHHrWMbAUVTAQbC87L+AVJENX2aQjiFhBBZ25glUo1XHo\nzPxT9/BK2wDCmQBCI7rYltwSuvPjZ5gfOCs6xHkp8cIAFSH1wM7aWJH+X3bmlvMO\nj+nh1Ljq1GmopLjQq/U1Mre0EvQ7HIDRrGzsNmiH3uX83mC+a7ogArpFQOHiEKbR\naMzciN/l+OxKEcyi6VxWoQPSmiUVSzw31Fn4rPBCr9gBc1fOT4KJdFYGMBFHmQfl\nHsBtzDkT0WtWK7Vwt0TBlYuyFAorSAZUYxCU3zRbeuxoauTGywMTqQg/A0jRa+/y\nde7rgRBJAgMBAAECggEAFunXSTTN7rc7wK+YYeiLnCC8sLB18OZwa7lhGYxrcu1a\nhXIgStExNsSVCT/X04HLmY8HvmmZMtZv1ICe88LLSi/Ps29osdn+10SIG7dBXp2q\nlvRuWRQZQt4uo4RR9O7CB6BPEKadJzwLXAaaYJxAJ+EFyi8GEXGCK6imP/hHad8i\nFHC/KomCap5hLgXEPxD+LbmLUTrxsgBzTzEbPzLFNzd33B1lWmcQDkdNOjy04kug\noKbQSpFECzT0F48bSOJ0nndTYbiPcReGxuYT292ogDEpe2ugyvkm39usG6akaY1I\nv4Yb89SpQA1x9q1FMR7a0U2bbj/Rlg03DOHE95wtgQKBgQDmF4E50dG6c4MewCwd\nlaSM7ct1zbcJy/6ouPg7xXBr+TvVfhENh+8PixQMIqxxKnr/2fe4ApIPE5bfK1zl\nxHlY9ggVcrenNVAQ6PigICWXv9yG0tq6mGdloNeI/m3hHwwmea7YSprBxfwN0Ubm\n23za0OxxbvhWstuGneuFdfUvjQKBgQC2FHtynvMpKm6kvi0tX/u0Cgyb4WEkR48N\n87aUpxvmlucTIDjzHU9EY1aiYqaHh7PPG13Vetwzo8xv5PPFgxeggsvzGX+GJbs+\nAOx3SydKHspwjIw7KbjxZsDNJ6Gx28EOJNXTIWgEMjZGtJ+IHoa85sUpV23S7pyL\na4Gn6gUmrQKBgQDbLTCvvyqlDTutoyli1RT2Gd5hzR+6eVOPrQLpDN5WPAe/CmN8\nHCyhBb6HANB6zBh2d079PZWcPvDMjSXkyQ8+qr5wj+JZqPMn6IRNI9Irh1uuIlSw\nwlRb/qbRnGtWspiEXg0rg4V/Z/T9xIhhiFqapcFVHHv7OkzbIrsjWoXAUQKBgQCz\n69lwkhDGBOAAesw5ojce2S9MeZF8QBnkN4ebrOWtHkCIbbbYxYWmlmLtY34bPsU3\nSluWsCkX/ivuBde8vKWEPrs6JWAWNwKnalJAL0tLutFgFgIcFEZkhJzQHPFyxywl\nxdBlKQWX3+YySBm8cC3ETGVXTMWBQbf/LOSaAG3GoQKBgQDYKj3CMs2phx1+eMk/\nIP0YJ2ptPsi5qBHs8LC2iS/IKz3oYowJjRqVo7+CvD6hg35kcIhQp84i0hlRzhXd\nSJtvnFbg58iptp2m6GuTDcUMl73SKCE/hdPQ4uumknvIHOaW3DlIeOKBCkhynwXY\nFkitWlta99HoerHNePdtmuY7Mg==\n-----END PRIVATE KEY-----\n",
+    "created_at": "2025-11-06 00:35:04.714572",
+    "credentials": [
+      {
+        "id": "vc:b3641c7a-c3f1-422b-862f-03e658feecb7",
+        "type": "Verified Student",
+        "issuer": "did:example:8420710a-dbf9-4826-b06d-2b39f4003035",
+        "subject": "did:example:8420710a-dbf9-4826-b06d-2b39f4003035",
+        "attributes": {
+          "university": "IITB",
+          "year": "2027"
+        },
+        "issued_at": "2025-11-06 00:36:06.554515",
+        "signature": "B37ClCd6iAl2osBXb81bYyeistGxFq9+By7yMojj5xPEgdjs7umKB7ui0GRLG9gcmc/Ou5npNK1ONCqRH+oQUkKyncAUiEwQVbRqRt/EaTyXotekz77coYyLycjEixsCjUL+za18izh433X+1mXRDwDNzvF44iB3SDPC6G4A4EBobDlbTje2CPRH03MRiBTtFqwhggfV91Nsv0tNEtMkCcVmOI4fVFPLU0onZAtQOlXyQUEchRObYQqgPdv1W3Vl8E48pvPRWUJc8yVyXl4u0hOSdg7Px3mUe7Nii9w8lXGVR6H0TBpjFhZ4EUeQtJkCyjx27O2Nrp5TvGJtHlPLCg==",
+        "ipfs_hash": "QmfAsZLbQpqYzqGWXNQpEDgQdNPMhpASAbCSjaqBWbuPZ2"
+      }
+    ],
+    "ipfs_hash": "QmWFDBEK6zJoL3mSLUYhaL6bcaeniExN9YngiBEyHaRSxX"
+  },
+  "did:example:bb948ca0-66b4-4d0f-b0a3-2204a7196cb0": {
+    "did": "did:example:bb948ca0-66b4-4d0f-b0a3-2204a7196cb0",
+    "name": "Milind",
+    "public_key": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApof0+/H17vHQ1FkxTwqq\n3DIBPPHuhmKhT1HIJhY4zEPO5RvXG1jFQgSxJNErx0vNdMYulECxryvlSI1YiiPq\npPt/psE5lfn3bDQuj+0XgblS6wnCvrtvG/kWZ4Odrb3+Py91w+jJyIDOEUFhTniI\nvaMw/HVuhJXnvhM6/fushyX1A97iMDECiamfJSjwzbu6F0gnf0HU6knG6jz69uQt\nZD/tSQSnX7bj8cEHjAjF6sW+JNxOwZqt0PUirb+Vmu42YQicI78RZ4LwWXadYSXP\n126hah5GzbJQbp5quw+DgO0/VEzYWom69s9zVKfid2HIJTCwafzmQWszx+fbVuC8\nlQIDAQAB\n-----END PUBLIC KEY-----\n",
+    "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQCmh/T78fXu8dDU\nWTFPCqrcMgE88e6GYqFPUcgmFjjMQ87lG9cbWMVCBLEk0SvHS810xi6UQLGvK+VI\njViKI+qk+3+mwTmV+fdsNC6P7ReBuVLrCcK+u28b+RZng52tvf4/L3XD6MnIgM4R\nQWFOeIi9ozD8dW6Elee+Ezr9+6yHJfUD3uIwMQKJqZ8lKPDNu7oXSCd/QdTqScbq\nPPr25C1kP+1JBKdftuPxwQeMCMXqxb4k3E7Bmq3Q9SKtv5Wa7jZhCJwjvxFngvBZ\ndp1hJc/XbqFqHkbNslBunmq7D4OA7T9UTNhaibr2z3NUp+J3YcglMLBp/OZBazPH\n59tW4LyVAgMBAAECggEAG8sxLiOSAlFFo0tHmYOURK/r2Pof7zni5lQl7YVj8WOX\n0lE1M5E7SutxjU2D2v1hyw2QlJm/jhbra5J7poKcFPEMuw4gyFEx5FNJOig99h6y\nIhw87oxl3OtTu+8Rj//XwT/wjcP6eYZV3jdlQC2J1Oy5rkkDKwnB5c1b2Sv5/Ywp\nGVhIv4f6EqlhB/tkfZMjWOxEbUiR1vLU0DVKzGuWr3OdVhVQFA3oPuPYVwCDyHbE\njuuWUXqBfGjlOJPiRcIbnGosRAdXjHSy9UUAsxcvuV+HfSWdPZCDgty3jVvEYgQU\nPLSjEDQe5a+8SnCN7PRTAhb1aCQ7t/Ypfi/pO13S+QKBgQDfJRzBYfK6+QRsySlT\nKlUz54YROa18ui01HvzK6ylBrilNhSScFnzh0A7Fimv56cVLsZl3rZEa8R17LxuV\ndVkaoJnaOFsbWBLoTspsjPI/mfKtfu+q42Z9WkUU0kDvgVUSdsHkJjIgubNBUx4M\nLnWQ6tFaP5EwaqhcWVwB/FZDHwKBgQC/DO08wU6UFVDOh7VdfKatmTp+5qx4x0o2\n0bU78S4jq7yLaQDOitqCprnn4OtrCfnqqe5SBXXeK0pAhs5vy5spXGgAQ8aNKljf\n4UtL1e+fxIvlBHrmLIl+doCxR4SgIImQmP5YH2QHKx7dLvhwWIEd8PnpotKZs7Qn\n+4DE0kEdywKBgBWLx9MEWiOjl8HJSqw1EjUIzfEr2IyKjYLrkw0k1773yhUqHfbU\nVQqYxFReoT5oTBya8W6U28X2MhqK2eb8hbYEe9aOSn3Ba1HzCaihk2KAwuXts8aU\nXnkMFk+EXbDClCxMOzyEU6LFS4GrPOOAOOndQomsSaCbK9Z+6ltmug2RAoGAGmHU\nmOEw0q4m3H5NAz3lXm+cbk24X21VyEApQL/LWU2r2ayEWgE+r3AKmAStPbjA9DDH\nIjhy0F02Abcb5sA9CvchvXeegXvpjfD0juJaFrvzfYqi1gosanQ+zTxNCje0B225\nIb4j+AFyX6TO1eTC37mZKTQ81NDF/gdy/rryFwUCgYBTfvRniZONuulW1ntVr/8T\n/mJchYCCbaZs8FXmmqF7LmqcTnMHYtKPzOy7nsFUZa04yywmFuWeGkZ7O1GtRMEP\nNwqDseUHzfBZDCQZU00Ck/YPy9igYXfOZJgR01nFMUrkw5JfM5twavFIzMvDh54i\nnpjvCokcLWtWJ5SnqIjT9g==\n-----END PRIVATE KEY-----\n",
+    "created_at": "2025-11-06 00:51:54.155463",
+    "credentials": [
+      {
+        "id": "vc:b52099e1-2b30-4844-b525-e6be9f8bdfba",
+        "type": "Verified Student",
+        "issuer": "did:example:bb948ca0-66b4-4d0f-b0a3-2204a7196cb0",
+        "subject": "did:example:bb948ca0-66b4-4d0f-b0a3-2204a7196cb0",
+        "attributes": {},
+        "issued_at": "2025-11-06 00:52:25.481007",
+        "signature": "Dqt/qeZ5m6/AGwuDs31tzfywRcLvRx73k9qDTUD5+ZmUgXojVwdf5pssDTjMJFkCl4bAnyAqJHCzpVLLR/et+wMHoErNGVfa4f9I9IwfJv90LLH4DTJ89/9E2wMYNIx6JF7PJfTPZ2C1CJZ/JCg8Mpn+ZYDtQ1H/YGG9KPwWHIxHQwJz0SjqjV2vw5z+b7YtfYNeVX9qnXE2NDBHhUFRPfmAIo9nMD9g0C/xhBx3Z5NlaJM/IhI95bd/jvc2BRjXRX2WIUVJUPzru5+92pl7g4sECpdY1Aw67NgT7WXb3CRKMZOxG3rtsNBjWGAN/GdskE9ToDIqBvLArSEqtJJErA==",
+        "ipfs_hash": "QmPiXmdYKxAWVEugkM35oeszEnNLVvZgHcNgbjuSC2Caqf"
+      }
+    ],
+    "ipfs_hash": "QmbD2kB4YBfcim2FQ32uPje2M83oypzxf85VKFiC69cGBP"
+  },
+  "did:example:55c798d5-67c2-4624-91b9-df1cf0d3660f": {
+    "did": "did:example:55c798d5-67c2-4624-91b9-df1cf0d3660f",
+    "name": "Shreya Sonone",
+    "public_key": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxmBYSga7CHZYqDBuJCRd\nXBAKDiAgbK161q+CFGI668i2ddx1jgersvnAiGQVSUn5HoSDEClJTmtLdM5w66IA\njO4w2Z2Gx1dOenTqz8zHoBjz0D3dKg650kMIUOxCVez4ineBwvxtQ04T94e013yP\nX+HFHb6hz40QphyayhLi/H59ga/zwIEQLXKKX94PeOJTCLv4J4XISsnNdEp+KGFd\nt+5xiQ1DrHf6UN9d1q7wg392HXR6qv9S2v/svYG0NWvPM50QBN37r5Cxm22oixNi\nyw8A7+J6v4o51ZF/jO7QDujqs2AyVP3PlluyKFGzPicqSwILn6amt7uCU+HtXgmO\nbQIDAQAB\n-----END PUBLIC KEY-----\n",
+    "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQDGYFhKBrsIdlio\nMG4kJF1cEAoOICBsrXrWr4IUYjrryLZ13HWOB6uy+cCIZBVJSfkehIMQKUlOa0t0\nznDrogCM7jDZnYbHV056dOrPzMegGPPQPd0qDrnSQwhQ7EJV7PiKd4HC/G1DThP3\nh7TXfI9f4cUdvqHPjRCmHJrKEuL8fn2Br/PAgRAtcopf3g944lMIu/gnhchKyc10\nSn4oYV237nGJDUOsd/pQ313WrvCDf3YddHqq/1La/+y9gbQ1a88znRAE3fuvkLGb\nbaiLE2LLDwDv4nq/ijnVkX+M7tAO6OqzYDJU/c+WW7IoUbM+JypLAgufpqa3u4JT\n4e1eCY5tAgMBAAECggEACBevEloC8D3vsPDE1XmcS2CmIFxkJjrPe4mOW2mEcNDv\nzJARRZl/gh4ZIhc/HQ3E+V87f4HHqUjMO7geOCaUMiuXV5FLCb/AhlNVruNyM1BB\nRfn4FzqhjvfIE5EHxbyUiQWGCB/HD0tUmjDxiibdLHKn2WZI8JAXIUeicuLhWp51\n+cx6AWLuk+KD2budcCgD7yv2AwF1tSAwivnLpYedDsR4xTGG+UYOl7MW1NnOqO8x\nBY+sQtFt0I66kCGBkbs4p3LsKi6fJGVx78+gGMUCPEx3GwcFlOBAVpSFOPCCiPib\nRY6hBjxI39nIT9LplIDKvObUAaIotXXH/q7bv533CwKBgQDk0m57X80dnYoOZNZ7\nAqIQcXZ9alUM1r4uLYalLl8QZi3AoUVXYgX09gktDgAp2obql7XtNwSCU7AzN4nz\nu8LK9quwOU56uw40uyMpHhprkK/zVIoz2zst6Z7URG47dDcsSzmuHHK8KRuzbNiX\nFl62DAjmAYZ+2BlZ5HY0+QKa0wKBgQDd8C6T0xZ7gkEVKgxmL7twlUVFNyL4lZ4D\nzY4eFI5VtZL27yAlF6UF56BfnRngZRhW+hFNM9qUlmN8ioJu6ty8Kpk4nxpdYWwY\n4j9+q3E7qcM4vrbGu+qUVxxjnV3S8T4xS/XRRLjujFrvNbrzUvsJjon8EFhUuSQZ\n7oySGFrpvwKBgHQVzbcJgyXjJobm4WjGjTGKXnKB32QEDbefoQ9r1w6ax9tR9bu/\nHwaHS2BwGeUh2BBrpwARSVhU3K8fHf1o5AnT2oYsjIP3Id3ekpfpjb3ESX9JBFQK\nhJtmSg2mKcY/zz3JbBnIlOygbk04iykbUDFLKbiGTZVMTJAuN0noiknBAoGBAIbn\nI6i/On9AoYbX1EmY4fqBAWYdKaioaTAuliA6pnn6sKZgm81wHeME9DqqJ7x6Nt1H\ni5S93DNNZpOhLb92C05lJlWAgGoaebZ2b9nzJBT8D6pCYp9SQjiA6sSyNwGtmfwl\nC/p0J2T4851Lr6OP4P/iIIWS+d4l24fXtKJpI3nJAoGARWO0l2Wp+5wKytdI934C\nBBKghCgWwUfQI24B8+jhgFWLJJTn5RAzDekU6LsiMjlGhCvizOvHF1sDsL96w5SZ\nSizgxCYkC+1DgRXN6vfJQxGc6cjmKE5QgRnOZSUNDtd0V8o+3PJ9fu//sqg3hpbO\nYL7n0FJPQQ6ZOSetAVPACzM=\n-----END PRIVATE KEY-----\n",
+    "created_at": "2025-11-06 08:41:24.694682",
+    "credentials": [
+      {
+        "id": "vc:02cb1930-be97-4145-91a0-4ebebb79480e",
+        "type": "Verified Student",
+        "issuer": "did:example:55c798d5-67c2-4624-91b9-df1cf0d3660f",
+        "subject": "did:example:55c798d5-67c2-4624-91b9-df1cf0d3660f",
+        "attributes": {
+          "university": "VITB",
+          "year": "2028"
+        },
+        "issued_at": "2025-11-06 08:43:05.934865",
+        "signature": "TdNvHExssUalBYyUmyX1ee17f2zrOgGq5aS/DTZ+UJu0TUOJ1Wqx9dGH17S+7UKTfDjEj8NNRR53fLUXCFn0CPy4Bq65Qjr9cJ6gLZg16uSz3Zqkhyhf4uToJumylljOhy5i2ZN3VJc2hJQ12G+WmhXMKAif2/qrNBXdkpoNJeyZrlR94HAd3EXBHzaoumCDZgktlBLZmZZwY71wQEDY5kYde7iWIX+9jUbnZZ5x3KrflOlIAE8nM12iwps6D6irZ7fyaTs0AfEVsPXPHLOlYV7bAH5Wg3hEbwWKpzva47MI6ShrChZhsfV7TfOVv5f4iI8RQCugd6irA39cN8R4dg==",
+        "ipfs_hash": "QmUZHqeeGtqhjJvhXz4vqbaH4k2wCLGyUptbaKdVSHhEAG"
+      }
+    ],
+    "ipfs_hash": "QmSS5DaGn4VPHaogDmG74kbk9QrfvuDfCpymW8qAXFzknp"
+  }
+}

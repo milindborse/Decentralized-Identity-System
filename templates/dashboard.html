@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - SoverinID</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .step-badge {
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+        .feature-card {
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-gradient-primary">
+        <div class="container">
+            <a class="navbar-brand" href="/home">
+                <i class="bi bi-link-45deg"></i> SoverinID
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/dashboard">
+                            <i class="bi bi-speedometer2"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/ledger">
+                            <i class="bi bi-diagram-3"></i> Ledger
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/verify">
+                            <i class="bi bi-shield-check"></i> Verify
+                        </a>
+                    </li>
+                </ul>
+                <div class="navbar-nav">
+                    <a class="btn btn-outline-light btn-sm me-2" href="/home">
+                        <i class="bi bi-arrow-left"></i> Back to Home
+                    </a>
+                    <span class="navbar-text me-3">
+                        <i class="bi bi-person-circle"></i> {{ user_email }}
+                    </span>
+                    <a class="btn btn-outline-light btn-sm" href="/logout">
+                        <i class="bi bi-box-arrow-right"></i> Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Header -->
+    <header class="dashboard-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="display-4 fw-bold mb-3">
+                        <i class="bi bi-speedometer2"></i> Dashboard
+                    </h1>
+                    <p class="lead mb-4">Manage Your Decentralized Identity - Follow the Steps Below</p>
+                </div>
+                <div class="col-lg-4 text-end">
+                    <div class="stats-badge">
+                        <span class="badge bg-success" id="chain-status-badge">
+                            <i class="bi bi-check-circle-fill"></i> Chain Valid
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Live Stats Dashboard -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-icon bg-primary">
+                            <i class="bi bi-boxes"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="stat-blocks">0</h3>
+                            <p>Total Blocks</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-icon bg-success">
+                            <i class="bi bi-person-badge"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="stat-dids">0</h3>
+                            <p>Registered DIDs</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-icon bg-info">
+                            <i class="bi bi-award"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="stat-credentials">0</h3>
+                            <p>Issued Credentials</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-icon bg-warning">
+                            <i class="bi bi-file-earmark-text"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="stat-documents">0</h3>
+                            <p>Uploaded Documents</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Risk Command Center -->
+    <section class="risk-section">
+        <div class="container">
+            <div class="risk-panel">
+                <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+                    <div>
+                        <h3 class="mb-1"><i class="bi bi-shield-exclamation"></i> Risk Command Center</h3>
+                        <p class="text-muted mb-0">Live risk analysis, configuration guardrails, and tamper attack simulation.</p>
+                    </div>
+                    <button class="btn btn-outline-dark" onclick="loadRiskCenter()">
+                        <i class="bi bi-arrow-repeat"></i> Refresh Risk View
+                    </button>
+                </div>
+
+                <div class="row g-4 align-items-stretch">
+                    <div class="col-lg-4">
+                        <div class="risk-score-card h-100">
+                            <div class="risk-score-title">Security Score</div>
+                            <div class="risk-score-value" id="risk-security-score">--</div>
+                            <div class="risk-score-caption" id="risk-score-caption">Loading risk posture...</div>
+                            <div class="risk-chip-row mt-3">
+                                <span class="risk-chip risk-chip-critical">Critical: <strong id="risk-critical-count">0</strong></span>
+                                <span class="risk-chip risk-chip-high">High: <strong id="risk-high-count">0</strong></span>
+                                <span class="risk-chip risk-chip-medium">Medium: <strong id="risk-medium-count">0</strong></span>
+                                <span class="risk-chip risk-chip-low">Low: <strong id="risk-low-count">0</strong></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-8">
+                        <div class="config-guard-card h-100">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h5 class="mb-0"><i class="bi bi-sliders2-vertical"></i> Configuration Risk Guard</h5>
+                                <span class="badge text-bg-dark" id="config-guard-status">Checking...</span>
+                            </div>
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <div class="guard-item">
+                                        <div class="guard-label">Session Secret</div>
+                                        <div class="guard-value" id="guard-session-secret">--</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="guard-item">
+                                        <div class="guard-label">Pinata Config</div>
+                                        <div class="guard-value" id="guard-pinata-config">--</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="guard-item">
+                                        <div class="guard-label">Key Protection</div>
+                                        <div class="guard-value" id="guard-key-protection">--</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4 mt-1">
+                    <div class="col-lg-8">
+                        <div class="risk-table-card h-100">
+                            <h5 class="mb-3"><i class="bi bi-list-check"></i> Risk Register</h5>
+                            <div class="table-responsive">
+                                <table class="table align-middle risk-table">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Risk</th>
+                                            <th>Severity</th>
+                                            <th>Status</th>
+                                            <th>Score</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="risk-register-body">
+                                        <tr><td colspan="5" class="text-muted text-center">Loading risk register...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4">
+                        <div class="tamper-card h-100">
+                            <h5 class="mb-3"><i class="bi bi-bug"></i> Tamper Attack Simulation</h5>
+                            <p class="text-muted">Run an attack demo and show automated detection and mitigation.</p>
+                            <div class="d-grid gap-2">
+                                <button class="btn btn-danger" onclick="runTamperSimulation('credential')">
+                                    <i class="bi bi-lightning-charge"></i> Simulate Credential Tamper
+                                </button>
+                                <button class="btn btn-warning" onclick="runTamperSimulation('document')">
+                                    <i class="bi bi-file-earmark-break"></i> Simulate Document Tamper
+                                </button>
+                            </div>
+                            <div id="tamper-simulation-result" class="mt-3 small text-muted">No simulation run yet.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="security-alerts-card mt-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="mb-0"><i class="bi bi-bell-fill"></i> Security Alerts & Mitigation Actions</h5>
+                        <span class="badge text-bg-dark" id="security-alerts-status">Checking...</span>
+                    </div>
+                    <div id="security-alerts-list" class="security-alerts-list">
+                        <div class="text-muted">Loading active alerts...</div>
+                    </div>
+                </div>
+
+                <div class="risk-events-card mt-4">
+                    <h5 class="mb-3"><i class="bi bi-clock-history"></i> Risk Event Timeline</h5>
+                    <div id="risk-events-timeline" class="risk-events-timeline">
+                        <div class="text-muted">Loading recent risk events...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Feature Cards with Steps -->
+    <section class="features-section">
+        <div class="container">
+            <h3 class="text-center mb-4"><i class="bi bi-list-ol"></i> Step-by-Step Workflow</h3>
+            <p class="text-center text-muted mb-5">Follow these steps in order to get the most out of SoverinID</p>
+            
+            <div class="row g-4">
+                <!-- STEP 1: Create DID Card -->
+                <div class="col-lg-3">
+                    <div class="feature-card">
+                        <div class="step-badge">1</div>
+                        <div class="feature-icon bg-primary">
+                            <i class="bi bi-person-plus-fill"></i>
+                        </div>
+                        <h3>Create DID</h3>
+                        <p>Start here! Generate your decentralized identifier</p>
+                        <button class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#createDIDModal">
+                            <i class="bi bi-plus-circle"></i> Create New DID
+                        </button>
+                    </div>
+                </div>
+
+                <!-- STEP 2: Upload Document Card -->
+                <div class="col-lg-3">
+                    <div class="feature-card">
+                        <div class="step-badge">2</div>
+                        <div class="feature-icon bg-warning">
+                            <i class="bi bi-cloud-upload-fill"></i>
+                        </div>
+                        <h3>Upload Document</h3>
+                        <p>Upload proof documents to IPFS blockchain</p>
+                        <button class="btn btn-warning w-100" data-bs-toggle="modal" data-bs-target="#uploadDocumentModal">
+                            <i class="bi bi-file-earmark-arrow-up"></i> Upload Document
+                        </button>
+                    </div>
+                </div>
+
+                <!-- STEP 3: Issue Credential (moved from quick actions) -->
+                <div class="col-lg-3">
+                    <div class="feature-card">
+                        <div class="step-badge">3</div>
+                        <div class="feature-icon bg-success">
+                            <i class="bi bi-award-fill"></i>
+                        </div>
+                        <h3>Issue Credential</h3>
+                        <p>Issue verifiable credentials to DIDs</p>
+                        <button class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#issueCredentialModal">
+                            <i class="bi bi-award"></i> Issue Credential
+                        </button>
+                    </div>
+                </div>
+
+                <!-- STEP 4: Verify Identity Card -->
+                <div class="col-lg-3">
+                    <div class="feature-card">
+                        <div class="step-badge">4</div>
+                        <div class="feature-icon bg-info">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+                        <h3>Verify Identity</h3>
+                        <p>Verify credentials and signatures</p>
+                        <a href="/verify" class="btn btn-info w-100">
+                            <i class="bi bi-check-circle"></i> Verify Credentials
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Secondary Actions Row -->
+            <div class="row g-4 mt-4">
+                <div class="col-lg-4">
+                    <div class="feature-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <div class="feature-icon" style="background: rgba(255,255,255,0.3);">
+                            <i class="bi bi-files"></i>
+                        </div>
+                        <h3 class="text-white">View Documents</h3>
+                        <p class="text-white">See all uploaded documents with IPFS links</p>
+                        <button class="btn btn-light w-100" onclick="loadDocuments(); setTimeout(() => window.scrollTo({top: document.querySelector('.documents-section').offsetTop - 80, behavior: 'smooth'}), 200)">
+                         <i class="bi bi-files"></i> View Documents
+                        </button>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="feature-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <div class="feature-icon" style="background: rgba(255,255,255,0.3);">
+                            <i class="bi bi-diagram-3"></i>
+                        </div>
+                        <h3 class="text-white">View Blockchain</h3>
+                        <p class="text-white">Explore the complete blockchain ledger</p>
+                        <a href="/ledger" class="btn btn-light w-100">
+                            <i class="bi bi-eye"></i> View Ledger
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="feature-card" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                        <div class="feature-icon" style="background: rgba(255,255,255,0.3);">
+                            <i class="bi bi-arrow-clockwise"></i>
+                        </div>
+                        <h3 class="text-white">Refresh Stats</h3>
+                        <p class="text-white">Update all statistics and data</p>
+                        <button class="btn btn-light w-100" onclick="loadDashboard()">
+                            <i class="bi bi-arrow-clockwise"></i> Refresh Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Actions Section (Simplified) -->
+    <section class="actions-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="actions-card">
+                        <h4 class="mb-4"><i class="bi bi-lightning-charge"></i> Quick Actions</h4>
+                        <div class="btn-group-custom">
+                            <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#verifyCredentialModal">
+                                <i class="bi bi-shield-check"></i> Verify Credential
+                            </button>
+                            <button class="btn btn-outline-warning" onclick="window.scrollTo({top: document.querySelector('.documents-section').offsetTop, behavior: 'smooth'})">
+                                <i class="bi bi-arrow-down-circle"></i> Jump to Documents
+                            </button>
+                            <a class="btn btn-outline-info" href="/ledger">
+                                <i class="bi bi-diagram-3"></i> Open Ledger
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Documents Section -->
+    <section class="documents-section" style="padding: 3rem 0;">
+        <div class="container">
+            <div class="card shadow-sm">
+                <div class="card-header bg-gradient-primary text-white">
+                    <h4 class="mb-0">
+                        <i class="bi bi-file-earmark-text"></i> Uploaded Documents
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <div id="documents-loading" class="text-center py-4">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                    <div id="documents-container" style="display: none;">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Document Type</th>
+                                        <th>Filename</th>
+                                        <th>DID</th>
+                                        <th>File Hash</th>
+                                        <th>IPFS</th>
+                                        <th>Size</th>
+                                        <th>Uploaded</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="documents-table-body">
+                                    <!-- Documents will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <div id="no-documents" style="display: none;" class="text-center py-4 text-muted">
+                            <i class="bi bi-inbox" style="font-size: 3rem;"></i>
+                            <p class="mt-2">No documents uploaded yet</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Create DID Modal -->
+    <div class="modal fade" id="createDIDModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bi bi-person-plus"></i> Create Decentralized Identifier</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="create-did-form">
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="name" required placeholder="Enter your name">
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-key"></i> Generate DID
+                        </button>
+                    </form>
+                    <div id="create-result" class="mt-3"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Document Modal -->
+    <div class="modal fade" id="uploadDocumentModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-warning text-dark">
+                    <h5 class="modal-title"><i class="bi bi-cloud-upload"></i> Upload Document</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="upload-document-form" enctype="multipart/form-data">
+                        <div class="mb-3">
+                            <label for="document-did" class="form-label">Select DID</label>
+                            <select class="form-select" id="document-did" required>
+                                <option value="">Choose DID for this document</option>
+                            </select>
+                            <div class="form-text">Select the DID that owns this document</div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="document-type" class="form-label">Document Type</label>
+                            <select class="form-select" id="document-type" required>
+                                <option value="">Select document type</option>
+                                <option value="PAN">PAN Card</option>
+                                <option value="Aadhaar">Aadhaar Card</option>
+                                <option value="Passport">Passport</option>
+                                <option value="Driving License">Driving License</option>
+                                <option value="Birth Certificate">Birth Certificate</option>
+                                <option value="Educational Certificate">Educational Certificate</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="document-file" class="form-label">Choose File</label>
+                            <input type="file" class="form-control" id="document-file" required 
+                                   accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+                            <div class="form-text">
+                                Allowed formats: PDF, JPG, PNG, DOC, DOCX (Max size: 10MB)
+                            </div>
+                        </div>
+                        
+                        <div id="file-preview" class="alert alert-info" style="display: none;">
+                            <strong>Selected File:</strong>
+                            <div id="file-info"></div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-warning">
+                            <i class="bi bi-cloud-upload"></i> Upload to IPFS
+                        </button>
+                    </form>
+                    <div id="upload-result" class="mt-3"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Issue Credential Modal -->
+    <div class="modal fade" id="issueCredentialModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bi bi-award"></i> Issue Verifiable Credential</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="issue-credential-form">
+                        <div class="mb-3">
+                            <label for="issuer-did" class="form-label">Issuer DID</label>
+                            <select class="form-select" id="issuer-did" required>
+                                <option value="">Select Issuer DID</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="subject-did" class="form-label">Subject DID</label>
+                            <select class="form-select" id="subject-did" required>
+                                <option value="">Select Subject DID</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="credential-type" class="form-label">Credential Type</label>
+                            <input type="text" class="form-control" id="credential-type" required placeholder="e.g., Verified Student">
+                        </div>
+                        <div class="mb-3">
+                            <label for="attributes" class="form-label">Attributes (JSON)</label>
+                            <textarea class="form-control" id="attributes" rows="3" placeholder='{"university": "MIT", "year": "2024"}'></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-award"></i> Issue Credential
+                        </button>
+                    </form>
+                    <div id="issue-result" class="mt-3"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Verify Credential Modal -->
+    <div class="modal fade" id="verifyCredentialModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bi bi-shield-check"></i> Verify Credential</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="verify-credential-form">
+                        <div class="mb-3">
+                            <label for="credential-json" class="form-label">Credential JSON</label>
+                            <textarea class="form-control" id="credential-json" rows="8" required placeholder="Paste credential JSON here"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-success">
+                            <i class="bi bi-shield-check"></i> Verify Now
+                        </button>
+                    </form>
+                    <div id="verify-result" class="mt-3"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container text-center">
+            <p class="mb-0">
+                <i class="bi bi-shield-lock"></i> Powered by Blockchain Technology | 
+                <i class="bi bi-code-square"></i> Open Source | 
+                <i class="bi bi-globe"></i> Decentralized Identity
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

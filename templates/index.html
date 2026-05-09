@@ -3,102 +3,107 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Decentralized Identity (DID) System</title>
+    <title>Login - SoverinID</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-<body>
-    <div class="container">
-        <header>
-            <h1>Decentralized Identity (DID) System</h1>
-            <p class="subtitle">Blockchain-based Digital Identity Management</p>
-        </header>
-
-        <nav class="tabs">
-            <button class="tab-btn active" data-tab="create">Create DID</button>
-            <button class="tab-btn" data-tab="issue">Issue Credential</button>
-            <button class="tab-btn" data-tab="verify">Verify Credential</button>
-            <button class="tab-btn" data-tab="dashboard">Admin Dashboard</button>
-        </nav>
-
-        <div class="tab-content active" id="create">
-            <h2>Create Decentralized Identifier (DID)</h2>
-            <div class="card">
-                <form id="create-did-form">
-                    <div class="form-group">
-                        <label for="name">Name:</label>
-                        <input type="text" id="name" name="name" required placeholder="Enter your name">
-                    </div>
-                    <button type="submit" class="btn btn-primary">Create DID</button>
-                </form>
-                <div id="create-result" class="result"></div>
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="auth-logo">
+                    <i class="bi bi-link-45deg"></i>
+                </div>
+                <h1>SoverinID</h1>
+                <p>Blockchain-Powered Digital Identity</p>
             </div>
-        </div>
-
-        <div class="tab-content" id="issue">
-            <h2>Issue Verifiable Credential</h2>
-            <div class="card">
-                <form id="issue-credential-form">
-                    <div class="form-group">
-                        <label for="issuer-did">Issuer DID:</label>
-                        <select id="issuer-did" name="issuer_did" required>
-                            <option value="">Select Issuer DID</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="subject-did">Subject DID:</label>
-                        <select id="subject-did" name="subject_did" required>
-                            <option value="">Select Subject DID</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="credential-type">Credential Type:</label>
-                        <input type="text" id="credential-type" name="credential_type" required placeholder="e.g., Verified Student">
-                    </div>
-                    <div class="form-group">
-                        <label for="attributes">Attributes (JSON):</label>
-                        <textarea id="attributes" name="attributes" rows="4" placeholder='{"university": "MIT", "year": "2024"}'></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary">Issue Credential</button>
-                </form>
-                <div id="issue-result" class="result"></div>
-            </div>
-        </div>
-
-        <div class="tab-content" id="verify">
-            <h2>Verify Credential</h2>
-            <div class="card">
-                <form id="verify-credential-form">
-                    <div class="form-group">
-                        <label for="credential-json">Credential JSON:</label>
-                        <textarea id="credential-json" name="credential" rows="10" required placeholder='Paste credential JSON here'></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary">Verify Credential</button>
-                </form>
-                <div id="verify-result" class="result"></div>
-            </div>
-        </div>
-
-        <div class="tab-content" id="dashboard">
-            <h2>Admin Dashboard</h2>
-            <button id="refresh-dashboard" class="btn btn-secondary">Refresh Dashboard</button>
             
-            <div class="dashboard-section">
-                <h3>Registered DIDs</h3>
-                <div id="dids-list" class="list-container"></div>
+            <div class="auth-body">
+                <h3 class="text-center mb-4">Welcome Back</h3>
+                
+                <div id="login-alert" class="alert alert-danger d-none" role="alert">
+                    <i class="bi bi-exclamation-circle"></i> <span id="login-error-message"></span>
+                </div>
+                
+                <form id="login-form">
+                    <div class="mb-3">
+                        <label for="email" class="form-label">
+                            <i class="bi bi-envelope"></i> Email Address
+                        </label>
+                        <input type="email" class="form-control" id="email" required placeholder="Enter your email">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="password" class="form-label">
+                            <i class="bi bi-lock"></i> Password
+                        </label>
+                        <input type="password" class="form-control" id="password" required placeholder="Enter your password">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary w-100 mb-3" id="login-btn">
+                        <i class="bi bi-box-arrow-in-right"></i> Login
+                    </button>
+                </form>
+                
+                <div class="text-center">
+                    <p class="text-muted mb-2">Don't have an account?</p>
+                    <a href="/signup" class="btn btn-outline-primary">
+                        <i class="bi bi-person-plus"></i> Create Account
+                    </a>
+                </div>
             </div>
-
-            <div class="dashboard-section">
-                <h3>Issued Credentials</h3>
-                <div id="credentials-list" class="list-container"></div>
-            </div>
-
-            <div class="dashboard-section">
-                <h3>Blockchain Ledger <span id="chain-status" class="status"></span></h3>
-                <div id="blockchain-list" class="blockchain-container"></div>
+            
+            <div class="auth-footer">
+                <p class="mb-0 text-muted">
+                    <i class="bi bi-shield-lock"></i> Secure Authentication | 
+                    <i class="bi bi-code-square"></i> Blockchain Technology
+                </p>
             </div>
         </div>
     </div>
 
-    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const loginBtn = document.getElementById('login-btn');
+            const alertDiv = document.getElementById('login-alert');
+            const errorMessage = document.getElementById('login-error-message');
+            
+            // Show loading state
+            loginBtn.disabled = true;
+            loginBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Logging in...';
+            alertDiv.classList.add('d-none');
+            
+            try {
+                const response = await fetch('/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    window.location.href = '/home';
+                } else {
+                    errorMessage.textContent = data.error;
+                    alertDiv.classList.remove('d-none');
+                }
+            } catch (error) {
+                errorMessage.textContent = 'An error occurred. Please try again.';
+                alertDiv.classList.remove('d-none');
+            } finally {
+                loginBtn.disabled = false;
+                loginBtn.innerHTML = '<i class="bi bi-box-arrow-in-right"></i> Login';
+            }
+        });
+    </script>
 </body>
 </html>

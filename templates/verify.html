@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify DIDs - DIDChainSecure</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-dark bg-gradient-primary">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="bi bi-link-45deg"></i> DIDChainSecure
+            </a>
+            <div>
+                <a href="/" class="btn btn-outline-light btn-sm me-2">
+                    <i class="bi bi-house"></i> Home
+                </a>
+                <a href="/ledger" class="btn btn-outline-light btn-sm">
+                    <i class="bi bi-diagram-3"></i> Ledger
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="display-5 fw-bold mb-3">
+                <i class="bi bi-shield-check"></i> Verify Decentralized Identities
+            </h1>
+            <p class="lead">View all registered DIDs with scannable QR codes for quick verification</p>
+        </div>
+    </section>
+
+    <!-- DIDs Grid -->
+    <section class="verify-section">
+        <div class="container">
+            {% if dids %}
+            <div class="row g-4">
+                {% for did_id, did_info in dids.items() %}
+                <div class="col-lg-6">
+                    <div class="did-verify-card">
+                        <div class="did-card-header">
+                            <div class="did-avatar">
+                                {{ did_info.name[0].upper() }}
+                            </div>
+                            <div class="did-info">
+                                <h5 class="mb-1">{{ did_info.name }}</h5>
+                                <small class="text-muted">
+                                    <i class="bi bi-calendar"></i> Created: {{ did_info.created_at[:19] }}
+                                </small>
+                            </div>
+                        </div>
+
+                        <div class="did-card-body">
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <div class="mb-3">
+                                        <label class="form-label"><i class="bi bi-fingerprint"></i> DID</label>
+                                        <div class="input-group">
+                                            <input type="text" class="form-control form-control-sm" value="{{ did_id }}" readonly>
+                                            <button class="btn btn-outline-secondary btn-sm" onclick="copyToClipboard('{{ did_id }}')">
+                                                <i class="bi bi-clipboard"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label"><i class="bi bi-award"></i> Credentials</label>
+                                        <span class="badge bg-primary">{{ did_info.credentials_count }} issued</span>
+                                    </div>
+
+                                    <button class="btn btn-sm btn-outline-primary" type="button" data-bs-toggle="collapse" data-bs-target="#key-{{ loop.index }}">
+                                        <i class="bi bi-key"></i> View Public Key
+                                    </button>
+                                </div>
+
+                                <div class="col-md-4 text-center">
+                                    <div class="qr-code-container">
+                                        <img src="" class="qr-code-img" id="qr-{{ loop.index }}" alt="QR Code">
+                                        <small class="d-block mt-2 text-muted">Scan to verify</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="collapse mt-3" id="key-{{ loop.index }}">
+                                <div class="public-key-box">
+                                    <pre><code>{{ did_info.public_key }}</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <script>
+                    // Generate QR code for this DID
+                    fetch('/api/qr-code/{{ did_id }}')
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.success) {
+                                document.getElementById('qr-{{ loop.index }}').src = data.qr_code;
+                            }
+                        })
+                        .catch(error => console.error('Error loading QR code:', error));
+                </script>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state-card">
+                <i class="bi bi-inbox"></i>
+                <h4>No DIDs registered yet</h4>
+                <p>Create your first decentralized identifier to get started</p>
+                <a href="/" class="btn btn-primary">
+                    <i class="bi bi-plus-circle"></i> Create DID
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container text-center">
+            <p class="mb-0">
+                <i class="bi bi-shield-lock"></i> Powered by Blockchain Technology
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('DID copied to clipboard!');
+            }).catch(err => {
+                console.error('Failed to copy:', err);
+            });
+        }
+    </script>
+</body>
+</html>

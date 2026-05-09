@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - SoverinID</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="auth-logo">
+                    <i class="bi bi-link-45deg"></i>
+                </div>
+                <h1>SoverinID</h1>
+                <p>Blockchain-Powered Digital Identity</p>
+            </div>
+            
+            <div class="auth-body">
+                <h3 class="text-center mb-4">Create Account</h3>
+                
+                <div id="signup-alert" class="alert d-none" role="alert">
+                    <i class="bi bi-exclamation-circle"></i> <span id="signup-message"></span>
+                </div>
+                
+                <form id="signup-form">
+                    <div class="mb-3">
+                        <label for="email" class="form-label">
+                            <i class="bi bi-envelope"></i> Email Address
+                        </label>
+                        <input type="email" class="form-control" id="email" required placeholder="Enter your email">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="password" class="form-label">
+                            <i class="bi bi-lock"></i> Password
+                        </label>
+                        <input type="password" class="form-control" id="password" required placeholder="At least 6 characters">
+                        <small class="text-muted">Minimum 6 characters</small>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="confirm-password" class="form-label">
+                            <i class="bi bi-lock-fill"></i> Confirm Password
+                        </label>
+                        <input type="password" class="form-control" id="confirm-password" required placeholder="Re-enter password">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary w-100 mb-3" id="signup-btn">
+                        <i class="bi bi-person-plus"></i> Create Account
+                    </button>
+                </form>
+                
+                <div class="text-center">
+                    <p class="text-muted mb-2">Already have an account?</p>
+                    <a href="/login" class="btn btn-outline-primary">
+                        <i class="bi bi-box-arrow-in-right"></i> Login
+                    </a>
+                </div>
+            </div>
+            
+            <div class="auth-footer">
+                <p class="mb-0 text-muted">
+                    <i class="bi bi-shield-lock"></i> Secure Registration | 
+                    <i class="bi bi-code-square"></i> Blockchain Technology
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById('signup-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            const signupBtn = document.getElementById('signup-btn');
+            const alertDiv = document.getElementById('signup-alert');
+            const message = document.getElementById('signup-message');
+            
+            // Client-side validation
+            if (password !== confirmPassword) {
+                alertDiv.className = 'alert alert-danger';
+                message.textContent = 'Passwords do not match';
+                alertDiv.classList.remove('d-none');
+                return;
+            }
+            
+            if (password.length < 6) {
+                alertDiv.className = 'alert alert-danger';
+                message.textContent = 'Password must be at least 6 characters';
+                alertDiv.classList.remove('d-none');
+                return;
+            }
+            
+            // Show loading state
+            signupBtn.disabled = true;
+            signupBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Creating Account...';
+            alertDiv.classList.add('d-none');
+            
+            try {
+                const response = await fetch('/signup', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ email, password, confirm_password: confirmPassword })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    alertDiv.className = 'alert alert-success';
+                    message.innerHTML = '<i class="bi bi-check-circle"></i> Account created! Redirecting to login...';
+                    alertDiv.classList.remove('d-none');
+                    
+                    setTimeout(() => {
+                        window.location.href = '/login';
+                    }, 2000);
+                } else {
+                    alertDiv.className = 'alert alert-danger';
+                    message.textContent = data.error;
+                    alertDiv.classList.remove('d-none');
+                }
+            } catch (error) {
+                alertDiv.className = 'alert alert-danger';
+                message.textContent = 'An error occurred. Please try again.';
+                alertDiv.classList.remove('d-none');
+            } finally {
+                if (!document.querySelector('.alert-success')) {
+                    signupBtn.disabled = false;
+                    signupBtn.innerHTML = '<i class="bi bi-person-plus"></i> Create Account';
+                }
+            }
+        });
+    </script>
+</body>
+</html>

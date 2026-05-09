@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blockchain Ledger - DIDChainSecure</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-dark bg-gradient-primary">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="bi bi-link-45deg"></i> DIDChainSecure
+            </a>
+            <div>
+                <a href="/" class="btn btn-outline-light btn-sm me-2">
+                    <i class="bi bi-house"></i> Home
+                </a>
+                <a href="/verify" class="btn btn-outline-light btn-sm">
+                    <i class="bi bi-shield-check"></i> Verify
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="display-5 fw-bold mb-3">
+                        <i class="bi bi-diagram-3"></i> Blockchain Ledger
+                    </h1>
+                    <p class="lead">Complete transparency of all transactions on the DID blockchain</p>
+                </div>
+                <div class="col-lg-4 text-end">
+                    {% if chain_valid %}
+                    <span class="badge bg-success fs-5">
+                        <i class="bi bi-check-circle-fill"></i> Chain Valid
+                    </span>
+                    {% else %}
+                    <span class="badge bg-danger fs-5">
+                        <i class="bi bi-x-circle-fill"></i> Chain Invalid
+                    </span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blockchain Visualization -->
+    <section class="ledger-section">
+        <div class="container">
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle"></i> 
+                        <strong>Total Blocks:</strong> {{ blockchain|length }} | 
+                        <strong>Genesis Block:</strong> {{ blockchain[0].timestamp if blockchain else 'N/A' }}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Block Cards -->
+            <div class="blockchain-timeline">
+                {% for block in blockchain|reverse %}
+                <div class="block-card {% if block.data.type == 'genesis' %}genesis-block{% endif %}">
+                    <div class="block-header">
+                        <div class="block-number">
+                            <i class="bi bi-box"></i> Block #{{ block.index }}
+                        </div>
+                        <div class="block-type-badge">
+                            {% if block.data.type == 'genesis' %}
+                            <span class="badge bg-warning">
+                                <i class="bi bi-star-fill"></i> Genesis
+                            </span>
+                            {% elif block.data.type == 'did_creation' %}
+                            <span class="badge bg-primary">
+                                <i class="bi bi-person-plus"></i> DID Creation
+                            </span>
+                            {% elif block.data.type == 'credential_issuance' %}
+                            <span class="badge bg-success">
+                                <i class="bi bi-award"></i> Credential Issued
+                            </span>
+                            {% elif block.data.type == 'credential_verification' %}
+                            <span class="badge bg-info">
+                                <i class="bi bi-shield-check"></i> Verification
+                            </span>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="block-body">
+                        <div class="block-info-grid">
+                            <div class="info-item">
+                                <label><i class="bi bi-clock"></i> Timestamp</label>
+                                <code>{{ block.timestamp }}</code>
+                            </div>
+                            <div class="info-item">
+                                <label><i class="bi bi-hash"></i> Block Hash</label>
+                                <code class="hash-text">{{ block.hash }}</code>
+                            </div>
+                            <div class="info-item">
+                                <label><i class="bi bi-link"></i> Previous Hash</label>
+                                <code class="hash-text">{{ block.previous_hash }}</code>
+                            </div>
+                        </div>
+
+                        <!-- Block Data -->
+                        <div class="block-data-section">
+                            <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#block-data-{{ block.index }}">
+                                <i class="bi bi-code-square"></i> View Block Data
+                            </button>
+                            <div class="collapse mt-2" id="block-data-{{ block.index }}">
+                                <div class="data-preview">
+                                    <pre><code>{{ block.data | tojson(indent=2) }}</code></pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- IPFS Hash if available -->
+                        {% if block.data.ipfs_hash %}
+                        <div class="ipfs-badge mt-2">
+                            <span class="badge bg-purple">
+                                <i class="bi bi-cloud-upload"></i> IPFS: {{ block.data.ipfs_hash[:20] }}...
+                            </span>
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Chain Link Visualization -->
+                    {% if not loop.last %}
+                    <div class="chain-link">
+                        <i class="bi bi-arrow-down-circle"></i>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container text-center">
+            <p class="mb-0">
+                <i class="bi bi-shield-lock"></i> Powered by Blockchain Technology
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

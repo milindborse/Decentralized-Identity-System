@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DID Details - {{ did.name }}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-dark bg-gradient-primary">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="bi bi-link-45deg"></i> DIDChainSecure
+            </a>
+            <div>
+                <a href="/" class="btn btn-outline-light btn-sm">
+                    <i class="bi bi-house"></i> Home
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- DID Details -->
+    <section class="page-header">
+        <div class="container">
+            <div class="text-center">
+                <div class="did-avatar-large mx-auto mb-3">
+                    {{ did.name[0].upper() }}
+                </div>
+                <h1 class="display-5 fw-bold mb-3">{{ did.name }}</h1>
+                <p class="lead">Decentralized Identity Details</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="verify-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="did-verify-card">
+                        <div class="alert alert-success">
+                            <i class="bi bi-check-circle-fill"></i> 
+                            <strong>Valid DID</strong> - This identity is registered on the blockchain
+                        </div>
+
+                        <div class="mb-4">
+                            <h5><i class="bi bi-fingerprint"></i> DID Identifier</h5>
+                            <div class="input-group">
+                                <input type="text" class="form-control" value="{{ did.did }}" readonly id="did-input">
+                                <button class="btn btn-outline-secondary" onclick="copyToClipboard('{{ did.did }}')">
+                                    <i class="bi bi-clipboard"></i> Copy
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <h6><i class="bi bi-calendar"></i> Created</h6>
+                                <p>{{ did.created_at }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <h6><i class="bi bi-award"></i> Credentials</h6>
+                                <p><span class="badge bg-primary">{{ did.credentials|length }} issued</span></p>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <h5><i class="bi bi-key"></i> Public Key</h5>
+                            <div class="public-key-box">
+                                <pre><code>{{ did.public_key }}</code></pre>
+                            </div>
+                        </div>
+
+                        {% if did.credentials %}
+                        <div class="mb-4">
+                            <h5><i class="bi bi-list"></i> Issued Credentials</h5>
+                            {% for credential in did.credentials %}
+                            <div class="credential-item mb-2 p-3 border rounded">
+                                <strong>{{ credential.type }}</strong><br>
+                                <small class="text-muted">ID: {{ credential.id }}</small><br>
+                                <small class="text-muted">Issued: {{ credential.issued_at }}</small>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+
+                        <div class="text-center mt-4">
+                            <a href="/verify" class="btn btn-primary">
+                                <i class="bi bi-arrow-left"></i> Back to All DIDs
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container text-center">
+            <p class="mb-0">
+                <i class="bi bi-shield-lock"></i> Powered by Blockchain Technology
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('DID copied to clipboard!');
+            }).catch(err => {
+                console.error('Failed to copy:', err);
+            });
+        }
+    </script>
+    <style>
+        .did-avatar-large {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: 700;
+        }
+    </style>
+</body>
+</html>
